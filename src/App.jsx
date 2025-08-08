@@ -1,16 +1,20 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import ColorPicker from './components/ColorPicker'
+import ChooseGridSize from './components/ChooseGridSize'
+import DesignCanvas from './components/DesignCanvas'
 import './App.css'
 
 function App() {
   const [count, setCount] = useState(0)
 
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-      </div>
+
+  return (
+    <>
+      <h1>Pixel Art Maker!</h1>
+
+      <ChooseGridSize />
+      <ColorPicker />
+      <DesignCanvas />
     </>
   )
 }
