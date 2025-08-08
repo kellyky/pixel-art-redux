@@ -1,19 +1,19 @@
-export default function ChooseGridSize () {
-  function handleChange(event) {}
-
+export default function ChooseGridSize ({ height, width, setHeight, setWidth, onSizeSubmit}) {
+  const handleHeightChange = event => setHeight(Number(event.target.value))
+  const handleWidthChange = event => setWidth(Number(event.target.value))
   return (
     <>
       <h2>Choose Grid Size</h2>
 
-      <form id='sizePicker'>
+      <form id='sizePicker' onSubmit={onSizeSubmit}>
         Grid Height:
         <input
           type='number'
           id='inputHeight'
           name='height'
           min='1'
-          value='1'
-          onChange={handleChange}
+          value={height}
+          onChange={handleHeightChange}
         />
 
         Grid Width:
@@ -22,8 +22,8 @@ export default function ChooseGridSize () {
           id='inputWidth'
           name='width'
           min='1'
-          value='1'
-          onChange={handleChange}
+          value={width}
+          onChange={handleWidthChange}
         />
         <input type='submit'/>
       </form>
